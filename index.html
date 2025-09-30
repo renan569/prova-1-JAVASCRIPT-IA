@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora Simples</title>
+  <script src="script.js"defer></script>
+</head>
+<body>
+  <h2>Calculadora Simples</h2>
+  <div id="saida"></div>
+
+  <script>
+    // Solicita ao usuário dois números
+    let num1 = parseFloat(prompt("Digite o primeiro número:"));
+    let num2 = parseFloat(prompt("Digite o segundo número:"));
+
+    // Operações aritméticas básicas
+    let soma = num1 + num2;
+    let subtracao = num1 - num2;
+    let multiplicacao = num1 * num2;
+    let divisao = num1 / num2;
+    let resto = num1 % num2;
+
+    // Uso de operadores de atribuição
+    let resultado = 0;
+    resultado += soma;
+    resultado -= subtracao;
+    resultado *= multiplicacao;
+    if (divisao !== 0) {
+      resultado /= divisao;
+    }
+    resultado %= resto;
+
+    // Montando saída
+    let texto = `
+      <p><strong>Número 1:</strong> ${num1}</p>
+      <p><strong>Número 2:</strong> ${num2}</p>
+      <p><strong>Soma:</strong> ${soma}</p>
+      <p><strong>Subtração:</strong> ${subtracao}</p>
+      <p><strong>Multiplicação:</strong> ${multiplicacao}</p>
+      <p><strong>Divisão:</strong> ${divisao}</p>
+      <p><strong>Resto:</strong> ${resto}</p>
+      <hr>
+      <p><strong>Resultado final (usando operadores de atribuição):</strong> ${resultado}</p>
+    `;
+
+    // Mostra no HTML
+    document.getElementById("saida").innerHTML = texto;
+  </script>
+</body>
+</html>
